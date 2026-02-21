@@ -1,0 +1,41 @@
+{
+    "name": "nft-generate-site",
+    "version": "0.1.0",
+    "private": true,
+    "scripts": {
+        "dev": "next dev --turbo",
+        "build": "next build --webpack",
+        "start": "next start",
+        "lint": "next lint"
+    },
+    "dependencies": {
+        "axios": "^1.13.2",
+        "ethers": "^6.16.0",
+        "form-data": "^4.0.1",
+        "formidable": "^3.5.4",
+        "fs-extra": "^11.3.3",
+        "mongoose": "^9.0.2",
+        "next": "16.1.1",
+        "node-fetch": "^3.3.2",
+        "pinata-web3": "^0.5.4",
+        "react": "19.2.3",
+        "react-dom": "19.2.3",
+        "recharts": "^3.6.0",
+        "sharp": "^0.34.5"
+    },
+    "devDependencies": {
+        "@types/form-data": "^2.5.2",
+        "@types/formidable": "^3.4.6",
+        "@types/fs-extra": "^11.0.4",
+        "@types/node": "^20.19.27",
+        "@types/react": "^19.2.7",
+        "@types/react-dom": "^19.2.3",
+        "eslint": "^9.39.2",
+        "eslint-config-next": "16.1.1",
+        "hardhat": "^2.26.3",
+        "postcss": "^8.5.6",
+        "tailwindcss": "^3.4.19",
+        "ts-node": "^10.9.2",
+        "typescript": "^5.9.3"
+    }
+}

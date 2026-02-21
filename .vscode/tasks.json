@@ -1,0 +1,50 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "npm run build",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "npm install recharts",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"install",
+				"recharts"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "npm install recharts --legacy-peer-deps",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"install",
+				"recharts",
+				"--legacy-peer-deps"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "npm run build",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"group": "build"
+		}
+	]
+}
