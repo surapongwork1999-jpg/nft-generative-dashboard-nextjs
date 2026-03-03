@@ -26,21 +26,18 @@ const ProjectCard = ({ project }: { project: LaunchedProject }) => {
     const mintTime = project.mintTime ? new Date(project.mintTime).getTime() : 0;
     const isMintOpen = !project.mintTime || now >= mintTime;
 
-    // Format mint time for display (Thailand timezone)
+    // Format mint time for display using browser timezone
     const getMintTimeDisplay = () => {
         if (!project.mintTime) return null;
 
         const date = new Date(project.mintTime);
-        // Add 7 hours to convert from UTC to Thailand timezone (GMT+7)
-        const thailandTime = new Date(date.getTime() + 7 * 60 * 60 * 1000);
-
-        return new Intl.DateTimeFormat("th-TH", {
+        return date.toLocaleString("th-TH", {
             year: "numeric",
             month: "long",
             day: "numeric",
             hour: "2-digit",
             minute: "2-digit"
-        }).format(thailandTime);
+        });
     };
 
     return (

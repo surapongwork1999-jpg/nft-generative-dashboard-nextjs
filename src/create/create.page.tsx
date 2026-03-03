@@ -7,17 +7,13 @@ import Image from "next/image";
 // A simple utility to format numbers to two digits (e.g., 7 -> "07")
 const pad = (num: number) => num.toString().padStart(2, "0");
 
-// --- TIMEZONE HELPER FUNCTION ---
-// Convert datetime from Thailand timezone (GMT+7) to UTC for storage
-// Input format: "YYYY-MM-DDTHH:mm:ss" (Thailand time)
-// Output format: ISO string in UTC
-const fromThailandTimeToUTC = (dateStr: string, timeStr: string): string => {
+// --- TIME HELPER FUNCTION ---
+// Convert datetime-local input to ISO string for storage
+const toUtcIsoString = (dateStr: string, timeStr: string): string => {
     if (!dateStr || !timeStr) return "";
     const localTimeString = `${dateStr}T${timeStr}:00`;
     const date = new Date(localTimeString);
-    // Subtract 7 hours to convert from Thailand time to UTC
-    const utcDate = new Date(date.getTime() - 7 * 60 * 60 * 1000);
-    return utcDate.toISOString();
+    return date.toISOString();
 };
 
 interface ProjectFormData {
@@ -126,10 +122,10 @@ const Create = () => {
                 thumbnailUrl = await convertImageToBase64(thumbnailFile);
             }
 
-            // Convert Thailand time to UTC for storage
+            // Convert datetime-local input to ISO string for storage
             const finalMintTime =
                 formData.mintDate && formData.mintTime
-                    ? fromThailandTimeToUTC(formData.mintDate, formData.mintTime)
+                    ? toUtcIsoString(formData.mintDate, formData.mintTime)
                     : undefined;
 
             const payload = {

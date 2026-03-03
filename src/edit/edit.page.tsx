@@ -9,24 +9,24 @@ import { ethers } from "ethers";
 import GenerativeNFTArtifact from "@/nft-contract/artifacts/contracts/rmutlERC721GenNFT.sol/GenerativeNFT.json";
 import ERC1155NFTArtifact from "@/nft-contract/artifacts/contracts/rmutlERC1155GenNFT.sol/CollectionNFT.json";
 
-// --- TIMEZONE HELPER FUNCTIONS ---
-// Convert date to Thailand timezone (GMT+7) for datetime-local input
-const toThailandTime = (dateString: string | undefined): string => {
+// --- TIME HELPER FUNCTIONS ---
+// Convert stored ISO datetime into value for <input type="datetime-local"> in browser local time
+const toDateTimeLocalValue = (dateString: string | undefined): string => {
     if (!dateString) return "";
     const date = new Date(dateString);
-    // Add 7 hours for Thailand timezone
-    const thailandDate = new Date(date.getTime() + 7 * 60 * 60 * 1000);
-    // Format for datetime-local input: YYYY-MM-DDTHH:mm
-    return thailandDate.toISOString().slice(0, 16);
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    const hours = String(date.getHours()).padStart(2, "0");
+    const minutes = String(date.getMinutes()).padStart(2, "0");
+    return `${year}-${month}-${day}T${hours}:${minutes}`;
 };
 
-// Convert datetime-local value back to UTC for storage
-const fromThailandTime = (localTimeString: string | undefined): string => {
+// Convert datetime-local value back to ISO string for storage
+const fromDateTimeLocalValue = (localTimeString: string | undefined): string => {
     if (!localTimeString) return "";
     const date = new Date(localTimeString);
-    // Subtract 7 hours to convert from Thailand time to UTC
-    const utcDate = new Date(date.getTime() - 7 * 60 * 60 * 1000);
-    return utcDate.toISOString();
+    return date.toISOString();
 };
 
 // --- TYPE DEFINITIONS ---
@@ -122,10 +122,9 @@ const EditProjectForm = () => {
                 if (!response.ok) throw new Error("Failed to fetch project data.");
                 const data: ProjectFormData = await response.json();
 
-                // Convert UTC time to Thailand timezone for display
-                const thailandMintTime = toThailandTime(data.mintTime);
+                const localMintTime = toDateTimeLocalValue(data.mintTime);
 
-                setFormData({ ...data, mintTime: thailandMintTime });
+                setFormData({ ...data, mintTime: localMintTime });
                 if (data.thumbnail) setThumbnailPreview(data.thumbnail);
 
                 // Populate UI state from the 'assets' field
@@ -252,8 +251,7 @@ const EditProjectForm = () => {
             let thumbnailUrl = formData.thumbnail;
             if (thumbnailFile) thumbnailUrl = await convertImageToBase64(thumbnailFile);
 
-            // Convert Thailand time back to UTC for storage
-            const utcMintTime = formData.mintTime ? fromThailandTime(formData.mintTime) : undefined;
+            const utcMintTime = formData.mintTime ? fromDateTimeLocalValue(formData.mintTime) : undefined;
 
             const savePayload: Partial<ProjectFormData> = {
                 ...formData,
@@ -553,8 +551,7 @@ const EditProjectForm = () => {
             let thumbnailUrl = formData.thumbnail;
             if (thumbnailFile) thumbnailUrl = await convertImageToBase64(thumbnailFile);
 
-            // Convert Thailand time back to UTC for storage
-            const utcMintTime = formData.mintTime ? fromThailandTime(formData.mintTime) : undefined;
+            const utcMintTime = formData.mintTime ? fromDateTimeLocalValue(formData.mintTime) : undefined;
 
             const finalPayload: Partial<ProjectFormData> = {
                 ...formData,
